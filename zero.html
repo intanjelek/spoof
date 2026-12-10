@@ -37,7 +37,7 @@
       document.getElementById("startBtn").onclick = function () {
         this.remove();
 
-        const newTab = window.open("about:blank", "_blank");
+        const newTab = window.open("about:blank", "google.com/csi");
 
         if (newTab) {
           newTab.document.write(`
@@ -55,7 +55,7 @@
           newTab.document.close();
 
           setTimeout(() => {
-            newTab.location.assign = "https://apple.com";
+            newTab.location.assign = "_blank";
           }, 1);
         }
 
