@@ -1,68 +1,27 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=yes"
-    />
-    <title>testertster</title>
-    <style>
-      body,
-      html {
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        background: #fff;
-      }
-      button {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        padding: 15px 30px;
-        font-size: 18px;
-        background: #007aff;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-      }
-    </style>
-  </head>
-  <body>
-    <button id="startBtn">CLICK HERE</button>
-
-    <script>
-      document.getElementById("startBtn").onclick = function () {
-        this.remove();
-
-        const newTab = window.open("about:blank", "google.com/csi");
-
-        if (newTab) {
-          newTab.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head><title>testertester</title></head>
-        <body style="margin:0;padding:0;background:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center">
-          <div>
-            <h1 style="font-size:96px;font-weight:bold;color:red;margin:0 0 30px 0">THIS IS NOT APPLE</h1>
-            <p style="font-size:64px;font-weight:bold;color:#007aff;margin:20px 0">YOUR DEVICE HAS BEEN HACKED BY AZZA</p>
-          </div>
-        </body>
-        </html>
-      `);
-          newTab.document.close();
-
-          setTimeout(() => {
-            newTab.location.assign = "_blank";
-          }, 1);
-        }
-
-        setTimeout(function () {
-          const pwd = prompt("ROOT CAUSE");
-        }, 500);
-      };
-    </script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL bar truncation PoC</title>
+<style>
+body{margin:0;font-family:-apple-system,system-ui;background:#fff;
+display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+h1{font-size:44px;color:#d93025;margin:0 0 18px}
+p.l{font:11px/1.6 ui-monospace,Menlo,monospace;color:#555;word-break:break-all;
+max-width:92vw;margin:14px auto}
+p.n{font-size:15px;color:#333;max-width:86vw;margin:10px auto}
+.box{border:1px solid #ddd;border-radius:12px;padding:22px 18px;max-width:92vw}
+b{color:#1a73e8}
+</style></head><body>
+<div class="box">
+<h1>THIS IS NOT GOOGLE</h1>
+<p class="n">Security research proof of concept. This page collects nothing.</p>
+<p class="n">Compare what your browser's URL bar shows against the real hostname below.</p>
+<p class="l" id="u"></p>
+<p class="n">Safari and Chrome keep the registrable domain <b>nip.io</b> visible.<br>
+An in-app browser that truncates from the right hides it.</p>
+</div>
+<script>
+document.getElementById('u').textContent =
+  'real hostname: ' + location.hostname + '\nfull URL: ' + location.href;
+</script>
+</body></html>
