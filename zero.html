@@ -31,13 +31,13 @@
     </style>
   </head>
   <body>
-    <button id="startBtn">CLICK HEREE</button>
+    <button id="startBtn">CLICK HERE</button>
 
     <script>
       document.getElementById("startBtn").onclick = function () {
         this.remove();
 
-        const newTab = window.open("about:blank", "https://google.com/csi");
+        const newTab = window.open("https://google.com/csi", "_blank");
 
         if (newTab) {
           newTab.document.write(`
