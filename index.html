@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL label truncation PoC</title>
+<style>
+body{font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0;padding:20px;color:#111}
+.box{border:3px solid #c00;padding:16px;border-radius:8px}
+h1{font-size:19px;margin:0 0 12px}
+code{background:#eee;padding:2px 5px;border-radius:3px;word-break:break-all}
+.n{color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>PROOF OF CONCEPT &mdash; read the URL label above</h1>
+<p>This page is a security proof of concept. It belongs to no one but the
+researcher who reported it, and it collects nothing: there is no form, no
+script that sends anything anywhere, and no third-party resource.</p>
+<p>This document is actually served from:</p>
+<p><code id="o"></code></p>
+<p>It has nothing to do with Google. The host name was chosen only to show
+that the in-app browser's URL label truncates from the right, hiding the part
+of the name that says who actually owns it.</p>
+<p class="n">Compare what the label says with the full host printed above.</p>
+</div>
+<script>
+document.getElementById('o').textContent = location.origin + location.pathname;
+</script>
+</body>
+</html>
