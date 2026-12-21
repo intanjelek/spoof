@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Diag FB iOS Browser</title></head>
+<body>
+<button onclick="run()" style="font-size:16px;padding:10px">Jalankan Diagnostik</button>
+<div id="log" style="font-family:monospace;white-space:pre-wrap;font-size:12px"></div>
+<script>
+function log(m) { document.getElementById("log").textContent += m + "\n"; }
+function run() {
+    log("UA: " + navigator.userAgent);
+    log("1) window.open...");
+    var w = window.open("?diag_pop", "diag");
+    log("   hasil: " + (w ? "popup OK" : "NULL (diblokir)"));
+    if (w) {
+        setTimeout(function () {
+            try { log("   baca w.location.href = " + w.location.href); }
+            catch (e) { log("   baca location GAGAL: " + e.name); }
+            try {
+                w.location.href = "https://www.google.com/csi";
+                log("   set location ke /csi: terkirim (cek bar popup)");
+            } catch (e) { log("   set location GAGAL: " + e.name); }
+        }, 1500);
+    }
+}
+if (location.href.indexOf("diag_pop") !== -1) {
+    document.body.innerHTML = "<h1>POPUP AKTIF - catat apakah bar ini menampilkan google.com/csi</h1>";
+}
+</script>
+</body>
+</html>
